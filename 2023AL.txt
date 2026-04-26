@@ -1,0 +1,47 @@
+create table DIVISION (
+     Division_name  varchar(4)  not null primary key,
+     NIC_number  varchar( 4) not  null,
+     Start_date date not null)
+foreign key (NIC_number) references  OFFICER (NIC_number));
+
+
+
+
+
+
+create table DIVISION_LOCATIONS (
+    Division_name  varchar (4) not null,
+     location varchar (20),
+    primary key (Division_name, location),
+     foreign key (Division_name)  references DIVISION (Division_name));
+
+
+
+create  table OFFICER (
+     NIC_number  varchar (4) not null,
+    First_name  char (20) not null,
+     Surname char (20) not null,
+     Address  char (20) not null,
+     Phone_number char (10) not null,
+     Division_name varchar (4) not null,
+     primary key (NIC_number),
+     foreign key (Division_name) references DIVISION (Division_name));
+
+create table TASK (
+     Task_number varchar (4) NOT NULL,
+     Task_name CHAR (20) NOT NULL,
+    Division_name VARCHAR (4) NOT NULL,
+    Handled_date DATE NOT NULL,
+    PRIMARY KEY (Task_number),
+     FOREIGN KEY (Division_name) REFERENCES  DIVISION (Division_name));
+
+
+
+
+
+CREATE TABLE WORKS_ON(
+     NIC_number VARCHAR (4) NOT NULL,
+    Task_number VARCHAR (4) NOT NULL,
+     PRIMARY KEY (NIC_number, Task_number),
+     foreign key (NIC_number) references OFFICER (NIC_number),
+     foreign key (Task_number) references TASK (Task_number));
